@@ -13,6 +13,14 @@ export function brandFromEnv(env: { BRAND_KEY?: string }): Brand {
   return getBrand(env.BRAND_KEY);
 }
 
+/** Visual theme key written to `data-brand`. House, Kérastase, and La Roche-Posay. */
+export function themeBrand(key: BrandKey | undefined): "house" | "k" | "l" | undefined {
+  if (key === "kerastase") return "k";
+  if (key === "laroche-posay") return "l";
+  if (key === "house") return "house";
+  return undefined;
+}
+
 export type BrandClientData = {
   brand: Brand;
   origins: BrandOrigins;

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" preserveAspectRatio="xMidYMid slice"><defs>
+    <filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="16"/></filter>
+    <filter id="sh" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="6"/></filter>
+    <linearGradient id="capK" x1="0" x2="1"><stop offset="0" stop-color="#2a2a2a"/><stop offset=".45" stop-color="#5a5a5a"/><stop offset="1" stop-color="#0d0d0d"/></linearGradient>
+    <linearGradient id="gold" x1="0" x2="1"><stop offset="0" stop-color="#8A5A12"/><stop offset=".35" stop-color="#E0A63C"/><stop offset=".6" stop-color="#F6CE77"/><stop offset="1" stop-color="#9C6516"/></linearGradient>
+    <linearGradient id="rose" x1="0" x2="1"><stop offset="0" stop-color="#E9A2A9" stop-opacity=".92"/><stop offset=".45" stop-color="#F7CFD3" stop-opacity=".85"/><stop offset="1" stop-color="#D98390" stop-opacity=".95"/></linearGradient>
+    <linearGradient id="tubeW" x1="0" x2="1"><stop offset="0" stop-color="#E3EAF3"/><stop offset=".4" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D5DFEC"/></linearGradient>
+    <linearGradient id="pale" x1="0" x2="1"><stop offset="0" stop-color="#EBC2C5"/><stop offset=".45" stop-color="#FBE6E7"/><stop offset="1" stop-color="#E0AFB3"/></linearGradient>
+    <linearGradient id="bg" y1="0" y2="1" x1="0" x2="0"><stop offset="0" stop-color="#F7E8E5"/><stop offset="1" stop-color="#E7BDB8"/></linearGradient></defs><rect width="600" height="750" fill="url(#bg)"/><g transform="translate(240 180) scale(1.05)"><ellipse cx="60" cy="332" rx="80" ry="10.4" fill="#000" opacity=".22" filter="url(#sh)"/>
+  <rect x="0" y="92" width="120" height="240" rx="24" fill="url(#rose)"/><rect x="6" y="170" width="108" height="156" rx="20" fill="#E58C98" opacity=".35"/>
+  <rect x="16" y="108" width="12" height="200" rx="6" fill="#fff" opacity=".6"/><rect x="57" y="96" width="6" height="200" rx="3" fill="#fff" opacity=".55"/>
+  <rect x="38" y="52" width="44" height="46" fill="#111"/><rect x="30" y="0" width="60" height="64" rx="12" fill="url(#capK)"/><rect x="38" y="8" width="6" height="46" rx="3" fill="#fff" opacity=".25"/></g><g opacity=".9"><ellipse cx="160" cy="600" rx="90" ry="40" fill="#D7B48A"/><ellipse cx="240" cy="570" rx="60" ry="34" fill="#E2C095"/><ellipse cx="110" cy="560" rx="40" ry="26" fill="#CFA77A"/></g></svg>

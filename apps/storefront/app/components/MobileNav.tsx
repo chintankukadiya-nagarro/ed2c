@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 
-import { shopLinks, useBrand } from "~/lib/brand";
+import { useBrand } from "~/lib/brand";
+import { headerNav } from "~/lib/chrome";
 import { closeMobileNavDrawer, MOBILE_NAV_DRAWER_ID, openDialogFallback } from "~/lib/cart-drawer";
 
 export function MobileNav() {
@@ -36,8 +37,8 @@ export function MobileNav() {
         <div className="flex-1 overflow-y-auto p-4">
           <nav aria-label="Mobile navigation">
             <ul role="list" className="flex flex-col">
-              {shopLinks(brand).map((link) => (
-                <li key={link.to}>
+              {headerNav(brand).map((link) => (
+                <li key={link.label}>
                   <Link
                     to={link.to}
                     className="min-h-touch-target text-on-surface flex items-center rounded-sm text-xl font-normal no-underline hover:opacity-70 motion-safe:transition-opacity"

@@ -16,14 +16,14 @@ import {
 
 import { CartAnalyticsTracker, PageViewedTracker } from "~/components/AnalyticsTrackers";
 import { BrandBar, type BrandBarLink } from "~/components/BrandBar";
-import { AnnouncementBar } from "~/components/AnnouncementBar";
 import { CartFocusRefresh } from "~/components/CartFocusRefresh";
 import { CartDrawer } from "~/components/CartDrawer";
 import { Footer } from "~/components/Footer";
 import { Header } from "~/components/Header";
 import { SearchDrawer } from "~/components/SearchDrawer";
 import { StandardActionsBoot } from "~/components/StandardActionsBoot";
-import { brandContext, brandFromEnv, type Brand } from "~/lib/brand";
+import { brandContext, brandFromEnv, themeBrand, type Brand } from "~/lib/brand";
+import { brandBarLabel } from "~/lib/chrome";
 import { CartProvider } from "~/lib/cart";
 import { cartLoaderContext, guestCartHandlers } from "~/lib/cart-handlers";
 import { createRequestCustomerAccount, customerAccountContext } from "~/lib/customer-account";
@@ -46,7 +46,13 @@ import type { Route } from "./+types/root";
 
 import appStylesHref from "./app.css?url";
 
+const BRAND_FONTS =
+  "https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Jost:wght@300;400;500;600&family=Marcellus&family=Nunito+Sans:wght@400;600;700;800&display=swap";
+
 export const links: Route.LinksFunction = () => [
+  { rel: "preconnect", href: "https://fonts.googleapis.com" },
+  { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+  { rel: "stylesheet", href: BRAND_FONTS },
   { rel: "stylesheet", href: appStylesHref },
   { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
 ];
@@ -151,7 +157,7 @@ function brandBarLinks(brand: Brand, pathname: string): BrandBarLink[] {
   const to = pathname === "/cart" ? "/cart" : "/";
   return BRAND_KEYS.map((key) => ({
     key,
-    name: BRANDS[key].name,
+    name: brandBarLabel(key, BRANDS[key].name),
     href: key === brand.key ? "/" : `/go/${key}?to=${encodeURIComponent(to)}`,
     active: key === brand.key,
   }));
@@ -159,7 +165,16 @@ function brandBarLinks(brand: Brand, pathname: string): BrandBarLink[] {
 
 function SiteBrandBar({ brand }: { brand: Brand }) {
   const { pathname } = useLocation();
-  return <BrandBar links={brandBarLinks(brand, pathname)} message={brand.announcement} />;
+  return <BrandBar links={brandBarLinks(brand, pathname)} />;
+}
+
+function AppChrome({ brand }: { brand: Brand }) {
+  return (
+    <div className="sticky top-0 z-40">
+      <SiteBrandBar brand={brand} />
+      <Header />
+    </div>
+  );
 }
 
 export function Layout({ children }: { children: ReactNode }) {
@@ -168,7 +183,7 @@ export function Layout({ children }: { children: ReactNode }) {
   const rootData = useRouteLoaderData<typeof loader>("root");
 
   return (
-    <html lang="en" data-brand={rootData?.brand.key} data-cart-scope={rootData?.sharedCart ? "shared" : "brand"}>
+    <html lang="en" data-brand={themeBrand(rootData?.brand.key)} data-cart-scope={rootData?.sharedCart ? "shared" : "brand"}>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -210,11 +225,7 @@ export default function App({ loaderData }: Route.ComponentProps) {
       <CartFocusRefresh />
       <PageViewedTracker />
       <CartAnalyticsTracker />
-      <div className="sticky top-0 z-40">
-        <SiteBrandBar brand={loaderData.brand} />
-        <AnnouncementBar />
-        <Header />
-      </div>
+      <AppChrome brand={loaderData.brand} />
       <Outlet />
       <Footer shopInfo={loaderData.shopInfo} />
       <CartDrawer />

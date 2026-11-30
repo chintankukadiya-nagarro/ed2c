@@ -46,7 +46,7 @@ export default function CartRoute() {
       {lines.length > 0 ? (
         <div className="grid gap-8 lg:grid-cols-[2fr_1fr]">
           <GroupedCartLines lines={lines} emptyCartFocusId="cart-page-title" />
-          <aside className="border-border h-fit rounded border p-4" aria-label="Cart summary">
+          <aside className="border-border rounded-button h-fit border p-4" aria-label="Cart summary">
             <div className="flex items-center justify-between">
               <span className="text-on-surface text-sm font-medium">Estimated total</span>
               <span className="text-on-surface text-base font-medium">

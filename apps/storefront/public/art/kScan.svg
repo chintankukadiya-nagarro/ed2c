@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"><defs>
+    <filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="16"/></filter>
+    <filter id="sh" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="6"/></filter>
+    <linearGradient id="capK" x1="0" x2="1"><stop offset="0" stop-color="#2a2a2a"/><stop offset=".45" stop-color="#5a5a5a"/><stop offset="1" stop-color="#0d0d0d"/></linearGradient>
+    <linearGradient id="gold" x1="0" x2="1"><stop offset="0" stop-color="#8A5A12"/><stop offset=".35" stop-color="#E0A63C"/><stop offset=".6" stop-color="#F6CE77"/><stop offset="1" stop-color="#9C6516"/></linearGradient>
+    <linearGradient id="rose" x1="0" x2="1"><stop offset="0" stop-color="#E9A2A9" stop-opacity=".92"/><stop offset=".45" stop-color="#F7CFD3" stop-opacity=".85"/><stop offset="1" stop-color="#D98390" stop-opacity=".95"/></linearGradient>
+    <linearGradient id="tubeW" x1="0" x2="1"><stop offset="0" stop-color="#E3EAF3"/><stop offset=".4" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D5DFEC"/></linearGradient>
+    <linearGradient id="pale" x1="0" x2="1"><stop offset="0" stop-color="#EBC2C5"/><stop offset=".45" stop-color="#FBE6E7"/><stop offset="1" stop-color="#E0AFB3"/></linearGradient>
+    <linearGradient id="bg" x1="0" x2="1"><stop offset="0" stop-color="#0F0F12"/><stop offset="1" stop-color="#26262E"/></linearGradient></defs><rect width="1600" height="1000" fill="url(#bg)"/><circle cx="800" cy="500" r="220" fill="#7A5CFF" opacity="0.35" filter="url(#soft)"/><circle cx="800" cy="500" r="230" fill="#1A1A1F" stroke="#555" stroke-width="6"/>
+     <circle cx="800" cy="500" r="170" fill="none" stroke="#8C7BFF" stroke-width="10" opacity=".8"/><circle cx="800" cy="500" r="130" fill="none" stroke="#FFFFFF" stroke-width="8" opacity=".7"/><circle cx="800" cy="500" r="92" fill="none" stroke="#7FD3FF" stroke-width="8" opacity=".7"/><circle cx="800" cy="500" r="48" fill="#0A0A0C"/><circle cx="782" cy="482" r="12" fill="#fff" opacity=".6"/></svg>

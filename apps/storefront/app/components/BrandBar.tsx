@@ -6,29 +6,34 @@ export type BrandBarLink = {
   active: boolean;
 };
 
-export function BrandBar({ links, message }: { links: readonly BrandBarLink[]; message: string }) {
+function tabClass(key: string, active: boolean) {
+  if (!active) return "rounded-full px-3 py-1 text-[#D4D4D4] no-underline hover:text-white";
+  if (key === "laroche-posay") return "rounded-full bg-[#0F4C9C] px-3 py-1 text-white no-underline";
+  return "rounded-full bg-white px-3 py-1 text-black no-underline";
+}
+
+export function BrandBar({ links }: { links: readonly BrandBarLink[] }) {
   return (
-    <div className="bg-black text-xs tracking-[0.12em] text-white uppercase">
-      <nav
-        aria-label="L'Oréal brands"
-        className="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-2.5 md:px-10"
-      >
-        <div className="flex flex-wrap items-center gap-4 md:gap-5">
-          <span className="hidden text-[#B3B3B3] sm:inline">One bag:</span>
+    <div className="border-b border-[#2E2E2E] bg-black font-[Archivo,Arial,sans-serif] text-[13px] text-white">
+      <div className="mx-auto flex min-h-[42px] max-w-[1440px] flex-wrap items-center gap-4 px-4 py-1.5 md:gap-6 md:px-8">
+        <span className="hidden text-white/80 md:inline">Switch brand</span>
+        <nav aria-label="Switch brand" className="flex min-w-0 items-center gap-1.5 overflow-x-auto">
           {links.map((link) => (
             <a
               key={link.key}
               href={link.href}
               aria-current={link.active ? "page" : undefined}
               data-testid={`brand-link-${link.key}`}
-              className={`text-white no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white ${link.active ? "underline underline-offset-4" : "hover:opacity-80"}`}
+              className={`shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${tabClass(link.key, link.active)}`}
             >
               {link.name}
             </a>
           ))}
-        </div>
-        <span className="hidden text-[10px] tracking-[0.14em] md:inline">{message}</span>
-      </nav>
+        </nav>
+        <a href="/diagnostics" className="ml-auto shrink-0 text-white no-underline hover:opacity-80">
+          Beauty diagnostics
+        </a>
+      </div>
     </div>
   );
 }

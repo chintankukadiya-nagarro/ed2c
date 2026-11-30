@@ -96,6 +96,9 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
         ) : null}
       </div>
       <div className="flex flex-col gap-0.5 text-left">
+        {product.vendor ? (
+          <p className="text-on-surface-secondary text-xs tracking-[0.08em] uppercase">{product.vendor}</p>
+        ) : null}
         <h3 className="type-body-sm text-on-surface line-clamp-2 font-medium">
           <Link to={`/products/${product.handle}`} className="card-link text-on-surface">
             {product.title}

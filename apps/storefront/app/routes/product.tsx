@@ -447,7 +447,9 @@ function VariantOptions({ product }: { product: ProductData }) {
   return (
     <div className="swatch-buttons space-y-4">
       {options.map((option) => {
-        const selectedValue = option.values.find((value) => value.selected)?.name;
+        const values = option.values.filter((value) => value.name !== "Default Title");
+        if (values.length === 0) return null;
+        const selectedValue = values.find((value) => value.selected)?.name;
         const renderSwatches = hasSwatchData(product, option.name);
         const isColorOption = option.name.toLowerCase().includes("color");
 
@@ -458,7 +460,7 @@ function VariantOptions({ product }: { product: ProductData }) {
               {selectedValue ? `: ${selectedValue}` : ""}
             </legend>
             <div className="flex flex-wrap gap-2" role="group" aria-label={option.name}>
-              {option.values.map((variantOption) => {
+              {values.map((variantOption) => {
                 const valueName = variantOption.name;
                 const registered = register("optionValue", {
                   optionName: option.name,
@@ -635,26 +637,28 @@ function AddToCart({
 }) {
   const { options, register, formProps, errors, pending } = useProductForm();
   const addable = canAddToCart(product, options);
-  const buttonText = addable ? "Add to cart" : selectedVariant ? "Sold out" : "Select options";
+  const buttonText = addable ? "Add to bag" : selectedVariant ? "Sold out" : "Select options";
 
   return (
     <>
       <form {...formProps({ afterSubmit: openCartDrawer })}>
-        <div className="mt-6 mb-10 flex items-center gap-4">
+        <div className="sr-only">
           <QuantitySelector quantity={quantity} setQuantity={setQuantity} />
         </div>
         <input type="hidden" {...register("merchandiseId", {})} />
-        <button
-          {...register("addToCart", {})}
-          className="rounded-button button-primary focus-visible:outline-accent inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 px-3 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50 motion-safe:transition-[color,background-color,border-color,transform] motion-safe:active:scale-[0.97]"
-          disabled={!addable || pending}
-          data-testid="add-to-cart"
-        >
-          {buttonText}
-        </button>
+        <div className="border-border bg-surface max-md:fixed max-md:inset-x-0 max-md:bottom-0 max-md:z-30 max-md:border-t max-md:p-3">
+          <button
+            {...register("addToCart", {})}
+            className="rounded-button button-primary focus-visible:outline-accent inline-flex h-11 w-full cursor-pointer items-center justify-center gap-2 px-3 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50 motion-safe:transition-[color,background-color,border-color,transform] motion-safe:active:scale-[0.97]"
+            disabled={!addable || pending}
+            data-testid="add-to-cart"
+          >
+            {buttonText}
+          </button>
+        </div>
       </form>
       {selectedVariant ? (
-        <div className="mt-3">
+        <div className="mt-3 hidden md:block">
           <ShopPayButton
             variants={[{ id: selectedVariant.id, quantity }]}
             disabled={!addable || pending}
@@ -704,6 +708,7 @@ function ProductInfo({
           </p>
         ) : null}
         <h1 className="type-display text-on-surface">{product.title}</h1>
+        <p className="text-on-surface-secondary mt-2 text-xs">MRP, inclusive of all taxes</p>
         <PriceBlock product={product} selectedVariant={selectedVariant} />
         <InventoryHint selectedVariant={selectedVariant} />
       </div>
@@ -727,10 +732,11 @@ function ProductInfo({
         />
       </div>
 
+      <PurchaseNotes />
       <h2 className="sr-only">Product details</h2>
-      <details className="group border-border border-t border-b" name="product-details" open>
+      <details className="group border-border border-t" name="product-details" open>
         <summary className="marker-hidden text-on-surface hover:text-on-surface-secondary flex cursor-pointer items-center justify-between px-1 py-4 text-sm font-medium">
-          <span className="text-sm font-medium">Description</span>
+          <span className="text-sm font-medium">Benefits</span>
           <span
             className="ms-4 size-4 shrink-0 group-open:rotate-180 motion-safe:transition-transform motion-safe:duration-200"
             aria-hidden="true"
@@ -746,7 +752,55 @@ function ProductInfo({
           )}
         </div>
       </details>
+      <EmptyDetail title="How to use" />
+      <EmptyDetail title="Ingredients" />
+      <EmptyDetail title="Fragrance" />
     </div>
+  );
+}
+
+function PurchaseNotes() {
+  return (
+    <div className="grid gap-3 text-sm">
+      <form
+        className="flex gap-2"
+        onSubmit={(event) => {
+          event.preventDefault();
+        }}
+      >
+        <label className="sr-only" htmlFor="pincode">
+          Pincode
+        </label>
+        <input id="pincode" inputMode="numeric" placeholder="Pincode" className="min-h-11" />
+        <button type="submit" className="rounded-button border-border h-11 border px-4">
+          Check
+        </button>
+      </form>
+      <p className="text-on-surface-secondary text-xs">Delivery times are not looked up on this site.</p>
+      <button type="button" className="text-on-surface text-left underline underline-offset-4">
+        Check if this is right for you
+      </button>
+      <label className="flex items-center gap-2">
+        <input type="checkbox" />
+        Gift wrap
+      </label>
+      <p>Earn points on this order</p>
+      <p className="text-on-surface-secondary">Reviews</p>
+    </div>
+  );
+}
+
+function EmptyDetail({ title }: { title: string }) {
+  return (
+    <details className="group border-border border-t" name="product-details">
+      <summary className="marker-hidden text-on-surface flex cursor-pointer items-center justify-between px-1 py-4 text-sm font-medium">
+        <span>{title}</span>
+        <span className="ms-4 size-4 shrink-0 group-open:rotate-180" aria-hidden="true">
+          <img src="/icons/icon-chevron-down.svg" alt="" className="size-4" />
+        </span>
+      </summary>
+      <p className="text-on-surface-secondary px-1 pb-4 text-sm">Listed on the pack.</p>
+    </details>
   );
 }
 
@@ -763,7 +817,7 @@ function ProductPageContent({ product }: { product: ProductData }) {
   );
 }
 
-function RelatedProducts({ products, vendor }: { products: RelatedProduct[]; vendor: string }) {
+function RelatedProducts({ products }: { products: RelatedProduct[] }) {
   if (products.length === 0) return null;
 
   return (
@@ -773,7 +827,7 @@ function RelatedProducts({ products, vendor }: { products: RelatedProduct[]; ven
           id="related-products-heading"
           className="type-heading-xl max-w-page px-margin mx-auto mb-8"
         >
-          More from {vendor}
+          Complete your routine
         </h2>
         <div className="max-w-page px-margin mx-auto contain-paint">
           <ul
@@ -817,9 +871,9 @@ export default function ProductRoute({ loaderData }: Route.ComponentProps) {
       }}
     >
       <ProductViewedTracker product={product} />
-      <main className="flex-1" id="main-content" tabIndex={-1}>
+      <main className="flex-1 pb-24 md:pb-0" id="main-content" tabIndex={-1}>
         <ProductPageContent product={product} />
-        <RelatedProducts products={relatedProducts} vendor={product.vendor} />
+        <RelatedProducts products={relatedProducts} />
       </main>
     </ProductProvider>
   );

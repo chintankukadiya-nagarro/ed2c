@@ -83,9 +83,10 @@
   --radius-input: 0.5rem;
   --radius-badge: 9999px;
 
-  /* Typography: locked to system-ui for examples. */
-  --font-body: system-ui, -apple-system, sans-serif;
-  --font-heading: system-ui, -apple-system, sans-serif;
+  /* Typography. Brand themes below swap the family. */
+  --font-body: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-heading: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-wordmark: "Archivo", "Helvetica Neue", Arial, sans-serif;
 
   /* Easing */
   --ease-ui: cubic-bezier(0.16, 1, 0.3, 1);
@@ -849,23 +850,67 @@
   width: calc(100% + 2 * var(--spacing-margin) + max(0px, 100vw - var(--spacing-page)));
 }
 
-/* Brand themes. The root layout sets data-brand from BRAND_KEY. La Roche-Posay uses the defaults above. */
+/* Brand themes. The root layout sets data-brand to house, k, or l. */
+:root {
+  --color-footer: #111111;
+  --color-loreal: #d6001c;
+}
+
 [data-brand="house"] {
   --color-primary: #111111;
   --color-surface: #ffffff;
-  --color-surface-secondary: #f4f2ee;
+  --color-surface-secondary: #f4f4f4;
   --color-on-surface: #111111;
-  --color-on-surface-secondary: #5f5b55;
-  --color-border: #e4e0d8;
+  --color-on-surface-secondary: #5c5c5c;
+  --color-border: #e5e5e5;
+  --font-body: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-heading: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-wordmark: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --radius: 0;
+  --radius-sm: 0;
+  --radius-lg: 0;
+  --radius-button: 0;
+  --radius-input: 0;
+  --radius-card: 0;
+  --color-footer: #111111;
 }
 
-[data-brand="kerastase"] {
-  --color-primary: #6b5130;
+[data-brand="k"] {
+  --color-primary: #000000;
   --color-surface: #ffffff;
-  --color-surface-secondary: #f6f1e8;
-  --color-on-surface: #141414;
-  --color-on-surface-secondary: #5c5346;
-  --color-border: #e6dccb;
+  --color-surface-secondary: #f5f5f5;
+  --color-on-surface: #000000;
+  --color-on-surface-secondary: #525252;
+  --color-border: #e5e5e5;
+  --font-body: "Jost", "Helvetica Neue", Arial, sans-serif;
+  --font-heading: "Jost", "Helvetica Neue", Arial, sans-serif;
+  --font-wordmark: "Marcellus", Georgia, serif;
+  --radius: 0;
+  --radius-sm: 0;
+  --radius-lg: 0;
+  --radius-button: 0;
+  --radius-input: 0;
+  --radius-card: 0;
+  --color-footer: #000000;
+}
+
+[data-brand="l"] {
+  --color-primary: #0f4c9c;
+  --color-surface: #ffffff;
+  --color-surface-secondary: #eef3f9;
+  --color-on-surface: #14213d;
+  --color-on-surface-secondary: #5c6b85;
+  --color-border: #d5e0ef;
+  --font-body: "Nunito Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-heading: "Nunito Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-wordmark: "Nunito Sans", "Helvetica Neue", Arial, sans-serif;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --radius-lg: 12px;
+  --radius-button: 12px;
+  --radius-input: 999px;
+  --radius-card: 12px;
+  --color-footer: #0b2f63;
 }
 
 @utility gallery-bleed-start {

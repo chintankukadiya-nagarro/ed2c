@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800" preserveAspectRatio="xMidYMid slice"><defs>
+    <filter id="soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="16"/></filter>
+    <filter id="sh" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="6"/></filter>
+    <linearGradient id="capK" x1="0" x2="1"><stop offset="0" stop-color="#2a2a2a"/><stop offset=".45" stop-color="#5a5a5a"/><stop offset="1" stop-color="#0d0d0d"/></linearGradient>
+    <linearGradient id="gold" x1="0" x2="1"><stop offset="0" stop-color="#8A5A12"/><stop offset=".35" stop-color="#E0A63C"/><stop offset=".6" stop-color="#F6CE77"/><stop offset="1" stop-color="#9C6516"/></linearGradient>
+    <linearGradient id="rose" x1="0" x2="1"><stop offset="0" stop-color="#E9A2A9" stop-opacity=".92"/><stop offset=".45" stop-color="#F7CFD3" stop-opacity=".85"/><stop offset="1" stop-color="#D98390" stop-opacity=".95"/></linearGradient>
+    <linearGradient id="tubeW" x1="0" x2="1"><stop offset="0" stop-color="#E3EAF3"/><stop offset=".4" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D5DFEC"/></linearGradient>
+    <linearGradient id="pale" x1="0" x2="1"><stop offset="0" stop-color="#EBC2C5"/><stop offset=".45" stop-color="#FBE6E7"/><stop offset="1" stop-color="#E0AFB3"/></linearGradient>
+    <linearGradient id="bg" x1="0" x2="1"><stop offset="0" stop-color="#F3F2F0"/><stop offset="1" stop-color="#D9D5D0"/></linearGradient></defs><rect width="1000" height="800" fill="url(#bg)"/><ellipse cx="500" cy="690" rx="260" ry="33.800000000000004" fill="#000" opacity=".22" filter="url(#sh)"/><rect x="300" y="430" width="400" height="260" fill="#111"/><rect x="290" y="400" width="420" height="50" fill="#1E1E1E"/>
+     <rect x="490" y="400" width="20" height="290" fill="#E5E5E5"/><rect x="360" y="250" width="280" height="160" fill="#FFFFFF"/><rect x="352" y="232" width="296" height="34" fill="#F1F1F1"/><rect x="492" y="232" width="16" height="178" fill="#111"/>
+     <path d="M500 232 C 440 170 400 210 470 232 M500 232 C 560 170 600 210 530 232" stroke="#111" stroke-width="10" fill="none"/></svg>
