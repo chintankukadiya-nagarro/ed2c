@@ -200,7 +200,6 @@ export function KerastaseHome({ products }: { products: readonly ProductCardData
   const brand = useBrand();
   const shop = collectionHref(brand.collectionHandles);
   const ritual = products.slice(0, 4);
-  const [giftOpen, setGiftOpen] = useState(false);
   const slides: Slide[] = [
     {
       kicker: "Genesis",
@@ -325,36 +324,6 @@ export function KerastaseHome({ products }: { products: readonly ProductCardData
           <span className="block font-light">we care</span>
         </h2>
       </section>
-
-      {giftOpen ? (
-        <aside className="border-border bg-surface fixed end-4 bottom-4 z-30 w-[min(100%-2rem,360px)] border p-5 shadow-lg">
-          <button type="button" className="absolute end-3 top-3 text-sm" onClick={() => setGiftOpen(false)} aria-label="Close">
-            Close
-          </button>
-          <p className="pr-10 text-sm font-medium">Sign up for an exclusive gift on your first order</p>
-          <form
-            className="mt-4 grid gap-2"
-            onSubmit={(event) => {
-              event.preventDefault();
-              setGiftOpen(false);
-            }}
-          >
-            <input placeholder="First name" aria-label="First name" className="min-h-11" />
-            <input placeholder="+91 Phone number" aria-label="Phone" inputMode="tel" className="min-h-11" />
-            <button type="submit" className="button-primary h-11 text-sm">
-              Claim now
-            </button>
-          </form>
-        </aside>
-      ) : (
-        <button
-          type="button"
-          onClick={() => setGiftOpen(true)}
-          className="bg-on-surface text-surface fixed end-0 bottom-24 z-30 px-3 py-2 text-xs tracking-[0.08em] uppercase"
-        >
-          Exclusive gift on your first order
-        </button>
-      )}
     </>
   );
 }
