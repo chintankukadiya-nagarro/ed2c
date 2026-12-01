@@ -11,9 +11,10 @@ import { useEffect, useMemo, useState, type MouseEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 
 import { ProductCard, PRODUCT_CARD_FRAGMENT } from "~/components/ProductCard";
-import { sellsVendor } from "@ed2c/brands";
+import { brandForVendor, brandOrigins, sellsVendor } from "@ed2c/brands";
 
 import { brandContext, brandNameFromMatches } from "~/lib/brand";
+import { envContext } from "~/lib/env";
 import { openCartDrawer } from "~/lib/cart-drawer";
 import { formatPrice, salePercent } from "~/lib/money";
 import { ProductProvider, useProductForm } from "~/lib/product";
@@ -162,9 +163,16 @@ export async function loader({ context, params, request }: Route.LoaderArgs) {
   });
 
   // A brand site only shows its own products. Another brand's product is a 404 here.
+  // The House site does not keep a second product URL: the brand site is the only one.
   const brand = context.get(brandContext);
   if (!data?.product || !sellsVendor(brand, data.product.vendor)) {
     throw new Response("Not Found", { status: 404 });
+  }
+  const owner = brandForVendor(data.product.vendor);
+  if (owner && owner !== brand.key) {
+    const path = `/products/${handle}${new URL(request.url).search}`;
+    const canonical = new URL(path, brandOrigins(context.get(envContext))[owner]).toString();
+    throw new Response(null, { status: 301, headers: { Location: canonical } });
   }
 
   const vendor = data.product.vendor;

@@ -1,4 +1,4 @@
-import { BRANDS, getBrand, sellsVendor, type Brand, type BrandKey, type BrandOrigins } from "@ed2c/brands";
+import { BRANDS, brandForVendor, getBrand, sellsVendor, type Brand, type BrandKey, type BrandOrigins } from "@ed2c/brands";
 import { createContext, useRouteLoaderData } from "react-router";
 
 export type { Brand, BrandKey };
@@ -120,6 +120,17 @@ export function presentBrandCatalog<T extends BrandProduct>(
     return { products: [], pageInfo: { hasNextPage: false, endCursor: null }, totalCount: 0 };
   }
   return { products: [...products], pageInfo, totalCount };
+}
+
+/**
+ * One public URL per product: the brand that owns the vendor. The House site
+ * sends the shopper there with the bag. A brand site keeps its own products.
+ */
+export function productPath(brand: Brand, product: { handle: string; vendor?: string | null }): string {
+  const path = `/products/${product.handle}`;
+  const owner = brandForVendor(product.vendor);
+  if (!owner || owner === brand.key) return path;
+  return `/go/${owner}?to=${encodeURIComponent(path)}`;
 }
 
 /** Product filters for the brand's vendors, for queries that take `[ProductFilter!]`. */

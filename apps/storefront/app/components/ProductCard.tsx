@@ -1,6 +1,8 @@
 import { gql, type StorefrontApi } from "@shopify/hydrogen";
+import type { ReactNode } from "react";
 import { Link } from "react-router";
 
+import { productPath, useBrand } from "~/lib/brand";
 import { compareMoney, formatPrice } from "~/lib/money";
 
 export const PRODUCT_CARD_FRAGMENT = gql(`
@@ -50,6 +52,29 @@ type ProductCardProps = {
   priority?: boolean;
 };
 
+function ProductLink({
+  href,
+  className,
+  children,
+}: {
+  href: string;
+  className?: string;
+  children: ReactNode;
+}) {
+  if (href.startsWith("/go/")) {
+    return (
+      <a href={href} className={className}>
+        {children}
+      </a>
+    );
+  }
+  return (
+    <Link to={href} className={className}>
+      {children}
+    </Link>
+  );
+}
+
 export function ProductCard({ product, priority = false }: ProductCardProps) {
   const primaryImage = product.featuredImage ?? product.images.nodes[0] ?? null;
   const hoverImage = product.images.nodes[1] ?? null;
@@ -58,6 +83,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
   const onSale = compareMoney(compareAt, price) > 0;
   const badge = !product.availableForSale ? "Sold out" : onSale ? "Sale" : null;
   const badgeClass = !product.availableForSale ? "badge-soldout" : "badge-sale";
+  const href = productPath(useBrand(), product);
 
   return (
     <article
@@ -65,7 +91,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
       aria-label={product.title}
       data-testid="product-card"
     >
-      <div className="rounded-card bg-surface-secondary relative block aspect-square overflow-hidden">
+      <ProductLink href={href} className="rounded-card bg-surface-secondary relative block aspect-square overflow-hidden">
         {primaryImage ? (
           <div className="h-full w-full motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.04]">
             <img
@@ -94,15 +120,15 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
             {badge}
           </span>
         ) : null}
-      </div>
+      </ProductLink>
       <div className="flex flex-col gap-0.5 text-left">
         {product.vendor ? (
           <p className="text-on-surface-secondary text-xs tracking-[0.08em] uppercase">{product.vendor}</p>
         ) : null}
         <h3 className="type-body-sm text-on-surface line-clamp-2 font-medium">
-          <Link to={`/products/${product.handle}`} className="card-link text-on-surface">
+          <ProductLink href={href} className="card-link text-on-surface">
             {product.title}
-          </Link>
+          </ProductLink>
         </h3>
         <div className="inline-flex flex-wrap items-baseline gap-2 text-sm">
           {onSale ? (

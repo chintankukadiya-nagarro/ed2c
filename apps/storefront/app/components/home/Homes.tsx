@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { Link } from "react-router";
 
 import { ProductCard, type ProductCardData } from "~/components/ProductCard";
-import { useBrand } from "~/lib/brand";
+import { productPath, useBrand } from "~/lib/brand";
 
 const section = "max-w-page px-margin mx-auto w-full py-14";
 
@@ -309,7 +309,7 @@ export function KerastaseHome({ products }: { products: readonly ProductCardData
               {ritual.map((product, index) => (
                 <li key={product.handle} className="flex gap-4 border-t border-white/20 py-3">
                   <span>0{index + 1}</span>
-                  <Link to={`/products/${product.handle}`} className="text-white no-underline">
+                  <Link to={productPath(brand, product)} className="text-white no-underline">
                     {product.title}
                   </Link>
                 </li>

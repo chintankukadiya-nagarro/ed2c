@@ -1,10 +1,8 @@
 import { useEffect, useMemo, useState, type SubmitEvent } from "react";
 import { Link } from "react-router";
 
-import { brandForVendor, sellsVendor } from "@ed2c/brands";
-
 import { CartCheckout } from "~/components/CartCheckout";
-import { useBrand } from "~/lib/brand";
+import { productPath, useBrand } from "~/lib/brand";
 import { useCart, useCartForm } from "~/lib/cart";
 import { closeCartDrawer, configureOpenCartAction, CART_DRAWER_ID } from "~/lib/cart-drawer";
 import { formatPrice } from "~/lib/money";
@@ -104,20 +102,18 @@ export function groupLinesByBrand<T extends CartLineView>(lines: readonly T[]): 
 function ProductLink({ product, label }: { product: NonNullable<NonNullable<CartLineView["merchandise"]>["product"]>; label: string }) {
   const brand = useBrand();
   if (!product.handle) return <>{label}</>;
-  const path = `/products/${product.handle}`;
-  if (sellsVendor(brand, product.vendor)) {
+  const path = productPath(brand, product);
+  if (path.startsWith("/go/")) {
     return (
-      <Link to={path} className="text-on-surface no-underline">
+      <a href={path} className="text-on-surface no-underline">
         {label}
-      </Link>
+      </a>
     );
   }
-  const owner = brandForVendor(product.vendor);
-  if (!owner) return <>{label}</>;
   return (
-    <a href={`/go/${owner}?to=${encodeURIComponent(path)}`} className="text-on-surface no-underline">
+    <Link to={path} className="text-on-surface no-underline">
       {label}
-    </a>
+    </Link>
   );
 }
 
