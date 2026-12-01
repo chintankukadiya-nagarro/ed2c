@@ -1,5 +1,6 @@
 import { Link, useLocation } from "react-router";
 
+import { useAdvisor } from "~/components/Advisor";
 import { useBrand } from "~/lib/brand";
 import { useCart } from "~/lib/cart";
 import { CART_DRAWER_ID, SEARCH_DRAWER_ID, openDialogFromLinkClick } from "~/lib/cart-drawer";
@@ -26,6 +27,15 @@ function isCurrent(to: string, pathname: string) {
 
 const iconButton =
   "focus-visible:outline-accent h-11 w-11 cursor-pointer items-center justify-center rounded-button focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
+
+function AskButton({ className, label }: { className: string; label: string }) {
+  const { openAdvisor } = useAdvisor();
+  return (
+    <button type="button" className={className} aria-label={label} onClick={() => openAdvisor()}>
+      <span className="text-xs tracking-[0.08em] uppercase">Ask</span>
+    </button>
+  );
+}
 
 function SearchButton({ label, className }: { label: string; className: string }) {
   return (
@@ -166,13 +176,7 @@ function KerastaseHeader({ count }: { count: number }) {
           <span className="mt-1 text-[9px] tracking-[0.42em] md:text-[10px]">PARIS</span>
         </Link>
         <div className="flex items-center justify-end">
-          <button
-            type="button"
-            className={`${iconButton} hidden px-3 text-xs tracking-[0.14em] uppercase md:inline-flex md:w-auto`}
-            aria-label="Ask a Kérastase hair expert"
-          >
-            Ask
-          </button>
+          <AskButton className={`${iconButton} hidden px-3 text-xs tracking-[0.14em] uppercase md:inline-flex md:w-auto`} label="Ask a Kérastase hair expert" />
           <AccountLink className="hidden md:inline-flex" label="My account" />
           <BagLink count={count} className="inline-flex" />
         </div>
@@ -223,9 +227,7 @@ function LrpHeader({ count }: { count: number }) {
         </div>
         <div className="flex items-center justify-end">
           <SearchButton label={searchPlaceholder(brand)} className="inline-flex md:hidden" />
-          <button type="button" className={`${iconButton} hidden md:inline-flex`} aria-label="Ask the advisor">
-            <span className="text-xs tracking-[0.08em] uppercase">Ask</span>
-          </button>
+          <AskButton className={`${iconButton} hidden px-3 md:inline-flex md:w-auto`} label="Ask the advisor" />
           <AccountLink className="inline-flex" />
           <BagLink count={count} className="inline-flex" />
         </div>
@@ -263,6 +265,7 @@ function HouseHeader({ count }: { count: number }) {
         </div>
         <div className="flex items-center justify-end">
           <SearchButton label={searchPlaceholder(brand)} className="inline-flex md:hidden" />
+          <AskButton className={`${iconButton} hidden px-3 md:inline-flex md:w-auto`} label="Ask the advisor" />
           <AccountLink className="inline-flex" />
           <BagLink count={count} className="inline-flex" />
         </div>

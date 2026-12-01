@@ -105,13 +105,13 @@ function ProductLink({ product, label }: { product: NonNullable<NonNullable<Cart
   const path = productPath(brand, product);
   if (path.startsWith("/go/")) {
     return (
-      <a href={path} className="text-on-surface no-underline">
+      <a href={path} className="text-on-surface no-underline" target="_blank" rel="noopener noreferrer">
         {label}
       </a>
     );
   }
   return (
-    <Link to={path} className="text-on-surface no-underline">
+    <Link to={path} className="text-on-surface no-underline" target="_blank" rel="noopener noreferrer">
       {label}
     </Link>
   );

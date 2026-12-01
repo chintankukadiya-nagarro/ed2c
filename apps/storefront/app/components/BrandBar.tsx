@@ -24,15 +24,14 @@ export function BrandBar({ links }: { links: readonly BrandBarLink[] }) {
               href={link.href}
               aria-current={link.active ? "page" : undefined}
               data-testid={`brand-link-${link.key}`}
+              target={link.active ? undefined : "_blank"}
+              rel={link.active ? undefined : "noopener noreferrer"}
               className={`shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${tabClass(link.key, link.active)}`}
             >
               {link.name}
             </a>
           ))}
         </nav>
-        <a href="/diagnostics" className="ml-auto shrink-0 text-white no-underline hover:opacity-80">
-          Beauty diagnostics
-        </a>
       </div>
     </div>
   );

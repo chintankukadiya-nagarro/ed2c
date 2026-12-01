@@ -221,17 +221,6 @@ export function KerastaseHome({ products }: { products: readonly ProductCardData
       bg: "linear-gradient(100deg,#EFDCD6 0%,#E3C1B9 60%,#D9AFA6 100%)",
       art: "/photos/k-gloss-model.jpg",
     },
-    {
-      kicker: "Elixir Ultime",
-      title: "Our iconic hair oil",
-      copy: "L’Huile Originale: lasting shine, frizz control and heat protection in a few drops.",
-      cta: "Shop Elixir Ultime",
-      href: "/search?q=Elixir",
-      bg: "linear-gradient(100deg,#2A2116 0%,#4A3417 60%,#6B4A1C 100%)",
-      dark: true,
-      art: "/photos/k-elixir.jpg",
-      cover: true,
-    },
   ];
 
   return (
@@ -246,13 +235,11 @@ export function KerastaseHome({ products }: { products: readonly ProductCardData
 
       <section className={section} aria-labelledby="icons-heading">
         <h2 id="icons-heading" className="text-center text-2xl font-medium">
-          Shop the icons
+          Discover Our Iconics & Best Sellers
         </h2>
-        <p className="text-on-surface-secondary text-center font-light">Our signature ranges</p>
         <IconRow
           tiles={[
             { title: "Genesis", copy: "Anti-hair fall", href: shop, art: "/photos/k-icon-genesis.jpg" },
-            { title: "Elixir Ultime", copy: "Our iconic hair oil", href: "/search?q=Elixir", art: "/photos/k-icon-elixir.jpg" },
             { title: "Discipline", copy: "Control for frizz", href: "/search?q=Discipline", art: "/photos/k-icon-discipline.jpg" },
           ]}
         />
@@ -290,11 +277,10 @@ export function KerastaseHome({ products }: { products: readonly ProductCardData
         <h2 id="services-heading" className="text-center text-2xl font-medium">
           Your personal care
         </h2>
-        <ul role="list" className="mt-8 grid gap-8 md:grid-cols-3">
+        <ul role="list" className="mt-8 grid gap-8 md:grid-cols-2">
           {[
             ["K-Scan in salon", "A hair and scalp diagnosis, then a ritual at a partner salon.", "/salon", "Find a salon near me", "/photos/k-scan.jpg"],
             ["Hair diagnosis", "Questions for a personal starting point.", "/hair-quiz", "Start now", "/photos/k-quiz.jpg"],
-            ["Free stylist consultation", "A video conversation with a Kérastase stylist.", "/consultation", "Book now", "/photos/k-chrono.jpg"],
           ].map(([title, copy, href, cta, art]) => (
             <li key={title}>
               <img src={art} alt="" className="mb-4 aspect-[4/3] w-full object-cover" />
@@ -320,7 +306,7 @@ export function KerastaseHome({ products }: { products: readonly ProductCardData
               {ritual.map((product, index) => (
                 <li key={product.handle} className="flex gap-4 border-t border-white/20 py-3">
                   <span>0{index + 1}</span>
-                  <Link to={productPath(brand, product)} className="text-white no-underline">
+                  <Link to={productPath(brand, product)} className="text-white no-underline" target="_blank" rel="noopener noreferrer">
                     {product.title}
                   </Link>
                 </li>
@@ -389,10 +375,9 @@ export function LrpHome({ products }: { products: readonly ProductCardData[] }) 
   const slides: Slide[] = [
     {
       title: "Life-changing skincare, developed with dermatologists.",
-      copy: "For sensitive skin and real skin concerns. Read about the analysis, or talk to a dermatologist.",
-      cta: "Analyse my skin",
-      href: "/skin-analysis",
-      secondary: { label: "Talk to a dermatologist", href: "/consultation" },
+      copy: "For sensitive skin and real skin concerns.",
+      cta: "Shop the ranges",
+      href: shop,
       bg: "linear-gradient(180deg,#EEF4FB,#fff)",
       art: "/photos/l-sensitive.jpg",
     },
@@ -401,7 +386,6 @@ export function LrpHome({ products }: { products: readonly ProductCardData[] }) 
       copy: "Very high protection, with a finish made for everyday wear.",
       cta: "Shop Anthelios",
       href: "/search?q=Anthelios",
-      secondary: { label: "Talk to a dermatologist", href: "/consultation" },
       bg: "linear-gradient(180deg,#FFF3E2,#fff)",
       art: "/photos/l-icon-anthelios.png",
     },
@@ -410,7 +394,6 @@ export function LrpHome({ products }: { products: readonly ProductCardData[] }) 
       copy: "A routine developed with dermatologists for breakouts and marks.",
       cta: "Shop Effaclar",
       href: "/search?q=Effaclar",
-      secondary: { label: "Talk to a dermatologist", href: "/consultation" },
       bg: "linear-gradient(180deg,#E8F3FC,#fff)",
       art: "/photos/l-icon-effaclar.png",
     },
@@ -425,7 +408,7 @@ export function LrpHome({ products }: { products: readonly ProductCardData[] }) 
       </div>
 
       <section className={section} aria-labelledby="icons-heading">
-        <h2 id="icons-heading" className="text-3xl font-bold">Shop the icons</h2>
+        <h2 id="icons-heading" className="text-3xl font-bold">Our ranges</h2>
         <IconRow
           tiles={[
             { title: "Anthelios", copy: "Sun protection", href: "/search?q=Anthelios", art: "/photos/l-icon-anthelios.png" },
@@ -434,23 +417,6 @@ export function LrpHome({ products }: { products: readonly ProductCardData[] }) 
             { title: "Effaclar", copy: "Acne-prone skin", href: "/search?q=Effaclar", art: "/photos/l-icon-effaclar.png" },
           ]}
         />
-      </section>
-
-      <section
-        className="bg-primary bg-cover bg-right text-white"
-        style={{
-          backgroundImage:
-            "linear-gradient(90deg, rgba(15,76,156,.9) 0%, rgba(15,76,156,.62) 55%, rgba(15,76,156,.35) 100%), url(/photos/l-sensitive.jpg)",
-        }}
-        aria-labelledby="skin-heading"
-      >
-        <div className={section}>
-          <h2 id="skin-heading" className="text-3xl font-bold">Read your skin in 30 seconds</h2>
-          <p className="mt-3 max-w-xl text-white/90">A short explanation of the analysis. This page does not use your camera.</p>
-          <Link to="/skin-analysis" className="mt-6 inline-flex h-11 items-center rounded-[12px] bg-white px-6 text-sm font-semibold text-[#0F4C9C] no-underline">
-            Analyse my skin
-          </Link>
-        </div>
       </section>
 
       <section className={section} aria-labelledby="products-heading">
@@ -475,27 +441,8 @@ export function LrpHome({ products }: { products: readonly ProductCardData[] }) 
           ))}
         </div>
         <p className="mt-6 text-xl font-bold">{chosen.why}</p>
-        <div className="mt-4 flex flex-wrap gap-3">
-          <Link to="/consultation" className="rounded-button border-primary text-primary inline-flex h-11 items-center border px-5 text-sm font-semibold no-underline">
-            Book a free dermatologist consult
-          </Link>
-        </div>
         <div className="mt-8">
           <ProductRail products={matched} />
-        </div>
-      </section>
-
-      <section className={section}>
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <h2 className="text-3xl font-bold">When we look at skin, we see people.</h2>
-            <p className="text-on-surface-secondary mt-2 max-w-xl text-lg">
-              Free video consultations with a dermatologist are described here. Booking does not send a request.
-            </p>
-          </div>
-          <Link to="/consultation" className="rounded-button button-primary inline-flex h-11 items-center px-5 text-sm font-semibold no-underline">
-            Book a free consult
-          </Link>
         </div>
       </section>
     </>
@@ -504,11 +451,11 @@ export function LrpHome({ products }: { products: readonly ProductCardData[] }) 
 
 const HOUSE_FINDS = [
   { id: "hair", label: "Hair fall", why: "Kérastase care for weakened hair, from the products on this site.", test: (title: string) => /genesis|serum|hair fall|densif/i.test(title) },
-  { id: "frizz", label: "Frizz in humidity", why: "Smoothing care and hair oil from Kérastase.", test: (title: string) => /discipline|elixir|frizz|oil/i.test(title) },
+  { id: "frizz", label: "Frizz in humidity", why: "Smoothing care from Kérastase.", test: (title: string) => /discipline|frizz/i.test(title) },
   { id: "breakouts", label: "Breakouts", why: "La Roche-Posay care for acne-prone skin.", test: (title: string) => /effaclar|acne/i.test(title) },
   { id: "sensitive", label: "Dry, sensitive skin", why: "Barrier care from La Roche-Posay.", test: (title: string) => /cicaplast|baume|repair/i.test(title) },
   { id: "sun", label: "Sun protection", why: "Sunscreen from La Roche-Posay.", test: (title: string) => /anthelios|spf|sun/i.test(title) },
-  { id: "both", label: "Hair and skin together", why: "One bag across both houses.", test: () => true },
+  { id: "both", label: "Hair and skin together", why: "One bag across both brands.", test: () => true },
 ];
 
 export function HouseHome({ products }: { products: readonly ProductCardData[] }) {
@@ -523,35 +470,32 @@ export function HouseHome({ products }: { products: readonly ProductCardData[] }
           <img src="/photos/l-sensitive.jpg" alt="" className="hidden min-h-72 w-full object-cover md:block" />
           <div>
             <h1 className="max-w-xl text-4xl leading-tight font-bold md:text-6xl">
-              Expert beauty, direct from L’Oréal’s houses.
+              Expert beauty, direct from L’Oréal’s brands.
             </h1>
             <p className="text-on-surface-secondary mt-4 max-w-lg text-lg">
-              Kérastase and La Roche-Posay, with diagnostics, expert advice, one bag and one membership.
+              Kérastase and La Roche-Posay, with one bag and one membership.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <a href="#house-concerns" className="button-primary inline-flex h-11 items-center px-5 text-sm no-underline">
                 Find your routine
               </a>
-              <Link to="/diagnostics" className="border-on-surface inline-flex h-11 items-center border px-5 text-sm no-underline">
-                Beauty diagnostics
-              </Link>
             </div>
           </div>
         </div>
       </section>
 
       <section className={section} aria-labelledby="houses-heading">
-        <h2 id="houses-heading" className="text-4xl font-bold">Our houses</h2>
+        <h2 id="houses-heading" className="text-4xl font-bold">Our brands</h2>
         <p className="text-on-surface-secondary mt-2">Each with its own identity and site, all part of L’Oréal.</p>
         <div className="mt-8 grid gap-5 md:grid-cols-3">
-          <a href="/go/kerastase" className="flex flex-col gap-2 no-underline">
+          <a href="/go/kerastase" className="flex flex-col gap-2 no-underline" target="_blank" rel="noopener noreferrer">
             <img src="/photos/k-gloss-model.jpg" alt="" className="aspect-[4/5] w-full object-cover" />
             <span className="text-on-surface-secondary text-xs tracking-[0.14em] uppercase">Professional Products Division</span>
             <strong className="font-wordmark text-2xl font-normal">KÉRASTASE</strong>
             <span className="text-on-surface-secondary">Luxury professional haircare since 1964.</span>
             <span className="text-sm underline underline-offset-4">Discover</span>
           </a>
-          <a href="/go/laroche-posay" className="flex flex-col gap-2 no-underline">
+          <a href="/go/laroche-posay" className="flex flex-col gap-2 no-underline" target="_blank" rel="noopener noreferrer">
             <img src="/photos/l-makeup.jpg" alt="" className="aspect-[4/5] w-full object-cover" />
             <span className="text-on-surface-secondary text-xs tracking-[0.14em] uppercase">Dermatological Beauty Division</span>
             <strong className="text-xl font-extrabold tracking-[0.05em] text-[#0F4C9C]">LA ROCHE-POSAY</strong>
@@ -562,33 +506,14 @@ export function HouseHome({ products }: { products: readonly ProductCardData[] }
             <img src="/photos/l-footer.webp" alt="" className="aspect-[4/5] w-full object-cover" />
             <span className="text-on-surface-secondary text-xs tracking-[0.14em] uppercase">L’Oréal’s four divisions</span>
             <strong className="text-xl">Coming next</strong>
-            <span className="text-on-surface-secondary">New houses join on their own domain, with the same bag, checkout and membership.</span>
+            <span className="text-on-surface-secondary">New brands join on their own domain, with the same bag, checkout and membership.</span>
           </div>
-        </div>
-      </section>
-
-      <section className={section} aria-labelledby="diag-heading">
-        <h2 id="diag-heading" className="text-4xl font-bold">Beauty diagnostics</h2>
-        <p className="text-on-surface-secondary mt-2">A few questions, then a routine. These pages do not use your camera.</p>
-        <div className="mt-8 grid gap-5 md:grid-cols-3">
-          {[
-            ["/hair-quiz", "Kérastase", "Hair diagnosis", "Questions for a starting ritual.", "/photos/k-quiz.jpg"],
-            ["/skin-analysis", "La Roche-Posay", "Skin analysis", "A short look at hydration, shine and tone.", "/photos/l-allergy.jpg"],
-            ["/consultation", "Both houses", "Talk to an expert", "A video conversation, described here. Booking does not send a request.", "/photos/k-scan.jpg"],
-          ].map(([href, house, title, copy, art]) => (
-            <Link key={title} to={href} className="flex flex-col gap-2 no-underline">
-              <img src={art} alt="" className="aspect-[4/3] w-full object-cover" />
-              <span className="text-on-surface-secondary text-xs tracking-[0.14em] uppercase">{house}</span>
-              <strong className="text-xl">{title}</strong>
-              <span className="text-on-surface-secondary">{copy}</span>
-            </Link>
-          ))}
         </div>
       </section>
 
       <section className={section} id="house-concerns" aria-labelledby="find-heading">
         <h2 id="find-heading" className="text-4xl font-bold">What are you looking for today?</h2>
-        <p className="text-on-surface-secondary mt-2">Pick one to filter products from both houses.</p>
+        <p className="text-on-surface-secondary mt-2">Pick one to filter products from both brands.</p>
         <div className="mt-5 flex flex-wrap gap-2">
           {HOUSE_FINDS.map((item) => (
             <button
@@ -609,7 +534,7 @@ export function HouseHome({ products }: { products: readonly ProductCardData[] }
       </section>
 
       <section className={section} aria-labelledby="loved-heading">
-        <h2 id="loved-heading" className="mb-8 text-4xl font-bold">Most loved across our houses</h2>
+        <h2 id="loved-heading" className="mb-8 text-4xl font-bold">Most loved across our brands</h2>
         <ProductRail products={products} />
       </section>
 
@@ -618,7 +543,7 @@ export function HouseHome({ products }: { products: readonly ProductCardData[] }
           <div>
             <h2 className="text-3xl font-bold">One membership across brands</h2>
             <p className="mt-3 text-white/85">
-              One account across both houses. Points and rewards are not recorded on this demonstration.
+              One account across both brands. Points and rewards are not recorded on this demonstration.
             </p>
             <Link to="/membership" className="mt-6 inline-flex h-11 items-center bg-white px-5 text-sm text-black no-underline">
               View my privileges
@@ -670,7 +595,7 @@ export function HouseHome({ products }: { products: readonly ProductCardData[] }
         <ul role="list" className="grid gap-6 md:grid-cols-4">
           {[
             ["100% authentic", "Shipped by L’Oréal’s official distributor"],
-            ["One bag", "Shop every house, pay once"],
+            ["One bag", "Shop every brand, pay once"],
             ["UPI, cards or COD", "Secure checkout, GST invoice"],
             ["Free returns", "Doorstep pickup on unopened products"],
           ].map(([title, copy]) => (

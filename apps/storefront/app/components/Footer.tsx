@@ -14,7 +14,7 @@ export function Footer({ shopInfo }: { shopInfo: StorefrontShop }) {
       ? { to: "/science", label: "Our science" }
       : brand.key === "kerastase"
         ? { to: "/salon", label: "Find a salon" }
-        : { to: "/diagnostics", label: "Beauty diagnostics" };
+        : { to: "/collections", label: "Our brands" };
 
   return (
     <footer className="mt-auto bg-[var(--color-footer)] text-white">
@@ -25,11 +25,6 @@ export function Footer({ shopInfo }: { shopInfo: StorefrontShop }) {
             <li>
               <Link to={shop} className={linkClass}>
                 Shop
-              </Link>
-            </li>
-            <li>
-              <Link to="/consultation" className={linkClass}>
-                Consultation
               </Link>
             </li>
             <li>

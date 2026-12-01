@@ -14,6 +14,7 @@ import {
   useRouteLoaderData,
 } from "react-router";
 
+import { AdvisorProvider } from "~/components/Advisor";
 import { CartAnalyticsTracker, PageViewedTracker } from "~/components/AnalyticsTrackers";
 import { BrandBar, type BrandBarLink } from "~/components/BrandBar";
 import { CartFocusRefresh } from "~/components/CartFocusRefresh";
@@ -225,9 +226,11 @@ export default function App({ loaderData }: Route.ComponentProps) {
       <CartFocusRefresh />
       <PageViewedTracker />
       <CartAnalyticsTracker />
-      <AppChrome brand={loaderData.brand} />
-      <Outlet />
-      <Footer shopInfo={loaderData.shopInfo} />
+      <AdvisorProvider>
+        <AppChrome brand={loaderData.brand} />
+        <Outlet />
+        <Footer shopInfo={loaderData.shopInfo} />
+      </AdvisorProvider>
       <CartDrawer />
       <SearchDrawer />
     </CartProvider>

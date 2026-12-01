@@ -18,7 +18,7 @@ export function headerAnnouncement(brand: Brand): string | null {
     return "Luxe gift on all orders · 2 complimentary samples of your choice";
   }
   if (brand.key === "laroche-posay") {
-    return "Free dermatologist video consultation · free shipping on all orders";
+    return "Free shipping on all orders";
   }
   return null;
 }
@@ -31,22 +31,18 @@ export function headerNav(brand: Brand): ChromeLink[] {
       { to: "/collections/kerastase", label: "Haircare Products" },
       { to: "/hair-quiz", label: "Hair Quiz" },
       { to: "/salon", label: "Find a Salon Near Me" },
-      { to: "/consultation", label: "Expert Consultation" },
     ];
   }
   if (brand.key === "laroche-posay") {
     return [
       { to: "/collections/la-roche-posay", label: "Our Products" },
       { to: "/collections/la-roche-posay", label: "Best Sellers" },
-      { to: "/skin-analysis", label: "Analyse Your Skin" },
-      { to: "/consultation", label: "Expert Advice" },
       { to: "/collections/la-roche-posay", label: "Offers" },
     ];
   }
   return [
     { to: "/", label: "Discover" },
-    { to: "/collections", label: "Our houses" },
-    { to: "/diagnostics", label: "Beauty diagnostics" },
+    { to: "/collections", label: "Our brands" },
     { to: "/collections", label: "Find your routine" },
     { to: "/membership", label: "Membership" },
   ];

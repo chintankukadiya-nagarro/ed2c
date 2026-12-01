@@ -23,7 +23,7 @@ const KERASTASE = "Kérastase";
 export const BRANDS: Record<BrandKey, Brand> = {
   house: {
     key: "house",
-    name: "The House",
+    name: "L'Oréal",
     vendors: [LA_ROCHE_POSAY, KERASTASE],
     collectionHandles: ["la-roche-posay", "kerastase"],
     tagline: "Every L'Oréal brand, one bag and one checkout.",

@@ -1,5 +1,6 @@
 import { Link, useLocation } from "react-router";
 
+import { useAdvisor } from "~/components/Advisor";
 import { brandNameFromMatches } from "~/lib/brand";
 import { formatPageTitle } from "~/lib/storefront-shop";
 
@@ -73,6 +74,7 @@ export function meta({ matches, location }: Route.MetaArgs) {
 
 export default function Editorial() {
   const { pathname } = useLocation();
+  const { openAdvisor } = useAdvisor();
   const page = PAGES[pathname];
   if (!page) return null;
 
@@ -86,6 +88,11 @@ export default function Editorial() {
         <button type="button" className="rounded-button border-border h-11 border px-5 text-sm" disabled>
           {page.action}
         </button>
+        {pathname === "/consultation" ? (
+          <button type="button" className="rounded-button button-primary h-11 px-5 text-sm" onClick={() => openAdvisor()}>
+            See an example
+          </button>
+        ) : null}
         {pathname === "/membership" ? (
           <Link to="/account" className="rounded-button button-primary inline-flex h-11 items-center px-5 text-sm no-underline">
             Account

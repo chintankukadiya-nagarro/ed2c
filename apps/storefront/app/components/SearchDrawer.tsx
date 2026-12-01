@@ -180,6 +180,8 @@ function SuggestionLink({ product, term }: { product: PredictiveSearchProductIte
   return (
     <Link
       to={getPredictiveSearchItemUrl(product, { routes: routeTemplates, term })}
+      target="_blank"
+      rel="noopener noreferrer"
       className="hover:bg-surface-secondary focus-visible:outline-accent flex items-center gap-3 rounded p-2 no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 motion-safe:transition-colors"
       onClick={() => closeSearchDrawer()}
     >

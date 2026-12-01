@@ -13,7 +13,8 @@ import { Link, useLocation, useNavigate } from "react-router";
 import { ProductCard, PRODUCT_CARD_FRAGMENT } from "~/components/ProductCard";
 import { brandForVendor, brandOrigins, sellsVendor } from "@ed2c/brands";
 
-import { brandContext, brandNameFromMatches } from "~/lib/brand";
+import { useAdvisor } from "~/components/Advisor";
+import { brandContext, brandNameFromMatches, useBrand } from "~/lib/brand";
 import { envContext } from "~/lib/env";
 import { openCartDrawer } from "~/lib/cart-drawer";
 import { formatPrice, salePercent } from "~/lib/money";
@@ -749,7 +750,7 @@ function ProductInfo({
         />
       </div>
 
-      <PurchaseNotes />
+      <PurchaseNotes productTitle={product.title} />
       <h2 className="sr-only">Product details</h2>
       <details className="group border-border border-t" name="product-details" open>
         <summary className="marker-hidden text-on-surface hover:text-on-surface-secondary flex cursor-pointer items-center justify-between px-1 py-4 text-sm font-medium">
@@ -787,7 +788,8 @@ function ProductSummary({ product }: { product: ProductData }) {
   );
 }
 
-function PurchaseNotes() {
+function PurchaseNotes({ productTitle }: { productTitle: string }) {
+  const { openAdvisor } = useAdvisor();
   return (
     <div className="grid gap-3 text-sm">
       <form
@@ -805,7 +807,11 @@ function PurchaseNotes() {
         </button>
       </form>
       <p className="text-on-surface-secondary text-xs">Delivery times are not looked up on this site.</p>
-      <button type="button" className="text-on-surface text-left underline underline-offset-4">
+      <button
+        type="button"
+        className="text-on-surface text-left underline underline-offset-4"
+        onClick={() => openAdvisor(`Is ${productTitle} right for me?`)}
+      >
         Check if this is right for you
       </button>
       <label className="flex items-center gap-2">
@@ -813,7 +819,6 @@ function PurchaseNotes() {
         Gift wrap
       </label>
       <p>Earn points on this order</p>
-      <p className="text-on-surface-secondary">Reviews</p>
     </div>
   );
 }
@@ -841,6 +846,121 @@ function ProductPageContent({ product }: { product: ProductData }) {
         <ProductGallery product={product} selectedVariant={selectedVariant} />
         <ProductInfo product={product} selectedVariant={selectedVariant} />
       </div>
+      <SampleReviews vendor={product.vendor} />
+    </section>
+  );
+}
+
+type DummyReview = {
+  name: string;
+  date: string;
+  stars: number;
+  title: string;
+  copy: string;
+  note: string;
+};
+
+function sampleReviews(vendor: string | null | undefined): DummyReview[] {
+  if (vendor === "La Roche-Posay") {
+    return [
+      {
+        name: "Ananya Shah",
+        date: "12 Mar 2026",
+        stars: 5,
+        title: "Light under the rest of my routine",
+        copy: "Sits well under moisturiser and does not pill. I use it every morning.",
+        note: "Skin: sensitive",
+      },
+      {
+        name: "Rohan Mehta",
+        date: "2 Feb 2026",
+        stars: 4,
+        title: "Good for oily skin",
+        copy: "The texture feels light and it dries down without a white cast.",
+        note: "Skin: oily",
+      },
+    ];
+  }
+  if (vendor === "Kérastase") {
+    return [
+      {
+        name: "Meera Iyer",
+        date: "18 Mar 2026",
+        stars: 5,
+        title: "Easy through the lengths",
+        copy: "A small amount is enough. It does not weigh fine hair down.",
+        note: "Hair: fine",
+      },
+      {
+        name: "Kabir Nair",
+        date: "9 Jan 2026",
+        stars: 4,
+        title: "Light scent",
+        copy: "Smooth on dry ends, and the scent stays light through the day.",
+        note: "Hair: dry",
+      },
+    ];
+  }
+  return [
+    {
+      name: "Meera Iyer",
+      date: "18 Mar 2026",
+      stars: 5,
+      title: "Easy through the lengths",
+      copy: "A small amount is enough. It does not weigh fine hair down.",
+      note: "Hair: fine",
+    },
+    {
+      name: "Ananya Shah",
+      date: "12 Mar 2026",
+      stars: 5,
+      title: "Light under the rest of my routine",
+      copy: "Sits well under moisturiser and does not pill. I use it every morning.",
+      note: "Skin: sensitive",
+    },
+  ];
+}
+
+function Stars({ value }: { value: number }) {
+  return (
+    <p className="text-sm tracking-wide" aria-label={`${value} out of 5 stars`}>
+      <span className="text-primary" aria-hidden="true">
+        {"★".repeat(value)}
+      </span>
+      <span className="text-on-surface-secondary" aria-hidden="true">
+        {"★".repeat(5 - value)}
+      </span>
+    </p>
+  );
+}
+
+function SampleReviews({ vendor }: { vendor: string | null | undefined }) {
+  const brand = useBrand();
+  const reviews = sampleReviews(vendor ?? brand.vendors[0]);
+  return (
+    <section className="border-border border-t py-12" aria-labelledby="reviews-heading">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+        <h2 id="reviews-heading" className="type-heading-xl">
+          Reviews
+        </h2>
+        <button type="button" className="rounded-button border-border h-11 border px-5 text-sm">
+          Write a review
+        </button>
+      </div>
+      <ul role="list" className="grid gap-4 md:grid-cols-2">
+        {reviews.map((review) => (
+          <li key={review.name} className="border-border rounded-[var(--radius-card)] border p-5">
+            <div className="flex items-center justify-between gap-3">
+              <strong className="text-sm">{review.name}</strong>
+              <Stars value={review.stars} />
+            </div>
+            <p className="text-on-surface-secondary mt-1 text-sm">{review.date}</p>
+            <p className="mt-3 font-medium">{review.title}</p>
+            <p className="mt-2">{review.copy}</p>
+            <p className="text-on-surface-secondary mt-3 text-sm">{review.note}</p>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

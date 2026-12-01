@@ -30,10 +30,36 @@ const ACCOUNT_QUERY = gql(`
           name
           processedAt
           financialStatus
+          fulfillmentStatus
           statusPageUrl
           totalPrice {
             amount
             currencyCode
+          }
+          lineItems(first: 8) {
+            pageInfo {
+              hasNextPage
+            }
+            nodes {
+              id
+              title
+              quantity
+              variantTitle
+              image {
+                url
+                altText
+                width
+                height
+              }
+              totalPrice {
+                amount
+                currencyCode
+              }
+            }
+          }
+          shippingAddress {
+            name
+            formatted(withName: false)
           }
         }
         pageInfo {
@@ -127,11 +153,16 @@ function Unavailable() {
 
 function SignIn({ loginFailed }: { loginFailed: boolean }) {
   return (
-    <section className="border-border rounded border p-8" aria-labelledby="sign-in-heading">
+    <section
+      className="border-border rounded-card mx-auto max-w-lg border p-8"
+      aria-labelledby="sign-in-heading"
+    >
       <h2 id="sign-in-heading" className="type-heading-md text-on-surface mb-3">
         Sign in
       </h2>
-      <p className="text-on-surface-secondary mb-6 max-w-xl">Sign in to see your orders.</p>
+      <p className="text-on-surface-secondary mb-6">
+        Sign in to see the orders placed on this site.
+      </p>
       {loginFailed ? (
         <p role="alert" className="border-border bg-surface-secondary mb-6 rounded border p-4">
           We couldn&apos;t sign you in. Try again.
@@ -162,13 +193,13 @@ function Customer({ customer }: { customer: Customer }) {
   const name = [customer.firstName, customer.lastName].filter(Boolean).join(" ");
 
   return (
-    <div className="grid gap-12 lg:grid-cols-[1fr_2fr]">
-      <section aria-labelledby="profile-heading">
-        <h2 id="profile-heading" className="type-heading-md text-on-surface mb-3">
+    <div className="grid items-start gap-8 lg:grid-cols-[18rem_1fr]">
+      <section className="border-border rounded-card border p-6" aria-labelledby="profile-heading">
+        <h2 id="profile-heading" className="type-heading-md text-on-surface">
           {name || "Your account"}
         </h2>
         {customer.emailAddress?.emailAddress ? (
-          <p className="text-on-surface-secondary">{customer.emailAddress.emailAddress}</p>
+          <p className="text-on-surface-secondary mt-2 break-all">{customer.emailAddress.emailAddress}</p>
         ) : null}
         <LogoutForm />
       </section>
@@ -188,39 +219,16 @@ function Orders({ orders }: { orders: Customer["orders"] }) {
         Orders
       </h2>
       {orders.nodes.length === 0 ? (
-        <div>
+        <div className="border-border rounded-card border p-8">
           <p className="text-on-surface font-medium">You haven&apos;t placed any orders yet.</p>
-          <Link
-            to="/"
-            className={`button-primary mt-6 ${buttonClass}`}
-          >
+          <Link to="/" className={`button-primary mt-6 ${buttonClass}`}>
             Start shopping
           </Link>
         </div>
       ) : (
-        <ul
-          role="list"
-          aria-busy={isPaging}
-          className={`divide-border divide-y ${isPaging ? "opacity-50" : ""}`}
-        >
+        <ul role="list" aria-busy={isPaging} className={`grid gap-4 ${isPaging ? "opacity-50" : ""}`}>
           {orders.nodes.map((order) => (
-            <li key={order.id} className="flex flex-wrap items-baseline gap-x-6 gap-y-1 py-4">
-              <a
-                href={order.statusPageUrl}
-                className="text-on-surface font-medium underline-offset-4 hover:underline"
-              >
-                Order {order.name}
-              </a>
-              <time dateTime={order.processedAt} className="text-on-surface-secondary text-sm">
-                {dateFormat.format(new Date(order.processedAt))}
-              </time>
-              <span className="text-on-surface-secondary text-sm">
-                {formatStatus(order.financialStatus)}
-              </span>
-              <span className="text-on-surface ms-auto font-medium">
-                {formatPrice(order.totalPrice)}
-              </span>
-            </li>
+            <OrderCard key={order.id} order={order} />
           ))}
         </ul>
       )}
@@ -249,6 +257,88 @@ function Orders({ orders }: { orders: Customer["orders"] }) {
         </nav>
       ) : null}
     </section>
+  );
+}
+
+type AccountOrder = Customer["orders"]["nodes"][number];
+
+function OrderCard({ order }: { order: AccountOrder }) {
+  const hasMoreItems = order.lineItems.pageInfo.hasNextPage;
+  const payment = formatStatus(order.financialStatus);
+  const fulfillment = formatStatus(order.fulfillmentStatus);
+  const address = order.shippingAddress;
+
+  return (
+    <li className="border-border rounded-card border p-5">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h3 className="text-on-surface font-medium">Order {order.name}</h3>
+          <time dateTime={order.processedAt} className="text-on-surface-secondary mt-1 block text-sm">
+            {dateFormat.format(new Date(order.processedAt))}
+          </time>
+          <p className="mt-3 flex flex-wrap gap-2">
+            {payment ? <StatusLabel>{payment}</StatusLabel> : null}
+            {fulfillment ? <StatusLabel>{fulfillment}</StatusLabel> : null}
+          </p>
+        </div>
+        <p className="text-on-surface font-medium">{formatPrice(order.totalPrice)}</p>
+      </div>
+      <ul role="list" className="mt-5 grid gap-4">
+        {order.lineItems.nodes.map((item) => (
+          <li key={item.id} className="flex gap-3">
+            {item.image ? (
+              <img
+                src={item.image.url}
+                alt={item.image.altText ?? ""}
+                width={64}
+                height={64}
+                className="bg-surface-secondary size-16 shrink-0 object-cover"
+              />
+            ) : (
+              <span className="bg-surface-secondary size-16 shrink-0" aria-hidden="true" />
+            )}
+            <span className="min-w-0 flex-1">
+              <span className="text-on-surface block font-medium">{item.title}</span>
+              {item.variantTitle ? (
+                <span className="text-on-surface-secondary block text-sm">{item.variantTitle}</span>
+              ) : null}
+              <span className="text-on-surface-secondary block text-sm">Qty {item.quantity}</span>
+            </span>
+            {item.totalPrice ? (
+              <span className="text-on-surface text-sm font-medium">{formatPrice(item.totalPrice)}</span>
+            ) : null}
+          </li>
+        ))}
+      </ul>
+      {hasMoreItems ? (
+        <p className="text-on-surface-secondary mt-4 text-sm">More items in this order</p>
+      ) : null}
+      {address ? (
+        <p className="text-on-surface-secondary mt-4 text-sm">
+          <span className="text-on-surface block font-medium">Ships to</span>
+          {address.name ? <span className="mt-1 block">{address.name}</span> : null}
+          {address.formatted.map((line) => (
+            <span key={line} className="block">
+              {line}
+            </span>
+          ))}
+        </p>
+      ) : null}
+      <a
+        href={order.statusPageUrl}
+        className={`button-outline mt-5 ${buttonClass}`}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        View order
+      </a>
+    </li>
+  );
+}
+
+function StatusLabel({ children }: { children: string }) {
+  return (
+    <span className="border-border text-on-surface rounded-full border px-2.5 py-1 text-xs">{children}</span>
   );
 }
 
