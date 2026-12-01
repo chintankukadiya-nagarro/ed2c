@@ -72,6 +72,8 @@ type Slide = {
   bg: string;
   dark?: boolean;
   art?: string;
+  /** Wide campaign banners are cropped to the photograph on the right. */
+  cover?: boolean;
 };
 
 function CampaignCarousel({
@@ -130,7 +132,11 @@ function CampaignCarousel({
           </div>
         </div>
         {slide.art ? (
-          <img src={slide.art} alt="" className="hidden h-80 w-full object-contain md:block" />
+          <img
+            src={slide.art}
+            alt=""
+            className={`hidden h-80 w-full md:block ${slide.cover ? "object-cover object-right" : "object-contain"}`}
+          />
         ) : (
           <div className="bg-black/5 hidden min-h-64 md:block" aria-hidden="true" />
         )}
@@ -203,7 +209,8 @@ export function KerastaseHome({ products }: { products: readonly ProductCardData
       cta: "Discover Genesis",
       href: shop,
       bg: "linear-gradient(100deg,#F4E3E1 0%,#EBC9C6 55%,#E2B6B3 100%)",
-      art: "/art/kGenesis.svg",
+      art: "/photos/k-genesis.jpg",
+      cover: true,
     },
     {
       kicker: "Best sellers",
@@ -212,7 +219,7 @@ export function KerastaseHome({ products }: { products: readonly ProductCardData
       cta: "Discover",
       href: shop,
       bg: "linear-gradient(100deg,#EFDCD6 0%,#E3C1B9 60%,#D9AFA6 100%)",
-      art: "/art/kLuxe.svg",
+      art: "/photos/k-gloss-model.jpg",
     },
     {
       kicker: "Elixir Ultime",
@@ -222,7 +229,8 @@ export function KerastaseHome({ products }: { products: readonly ProductCardData
       href: "/search?q=Elixir",
       bg: "linear-gradient(100deg,#2A2116 0%,#4A3417 60%,#6B4A1C 100%)",
       dark: true,
-      art: "/art/kElixir.svg",
+      art: "/photos/k-elixir.jpg",
+      cover: true,
     },
   ];
 
@@ -243,9 +251,9 @@ export function KerastaseHome({ products }: { products: readonly ProductCardData
         <p className="text-on-surface-secondary text-center font-light">Our signature ranges</p>
         <IconRow
           tiles={[
-            { title: "Genesis", copy: "Anti-hair fall", href: shop, art: "/art/iGinger.svg" },
-            { title: "Elixir Ultime", copy: "Our iconic hair oil", href: "/search?q=Elixir", art: "/art/iOil.svg" },
-            { title: "Discipline", copy: "Control for frizz", href: "/search?q=Discipline", art: "/art/iWave.svg" },
+            { title: "Genesis", copy: "Anti-hair fall", href: shop, art: "/photos/k-icon-genesis.jpg" },
+            { title: "Elixir Ultime", copy: "Our iconic hair oil", href: "/search?q=Elixir", art: "/photos/k-icon-elixir.jpg" },
+            { title: "Discipline", copy: "Control for frizz", href: "/search?q=Discipline", art: "/photos/k-icon-discipline.jpg" },
           ]}
         />
       </section>
@@ -259,7 +267,10 @@ export function KerastaseHome({ products }: { products: readonly ProductCardData
 
       <section
         className="bg-on-surface text-surface bg-cover bg-right"
-        style={{ backgroundImage: "url(/art/kDiagBanner.svg)" }}
+        style={{
+          backgroundImage:
+            "linear-gradient(90deg, rgba(0,0,0,.82) 0%, rgba(0,0,0,.55) 48%, rgba(0,0,0,.25) 100%), url(/photos/k-quiz.jpg)",
+        }}
         aria-labelledby="diag-heading"
       >
         <div className={`${section} max-w-3xl`}>
@@ -281,9 +292,9 @@ export function KerastaseHome({ products }: { products: readonly ProductCardData
         </h2>
         <ul role="list" className="mt-8 grid gap-8 md:grid-cols-3">
           {[
-            ["K-Scan in salon", "A hair and scalp diagnosis, then a ritual at a partner salon.", "/salon", "Find a salon near me", "/art/kScan.svg"],
-            ["Hair diagnosis", "Questions for a personal starting point.", "/hair-quiz", "Start now", "/art/hairDiag.svg"],
-            ["Free stylist consultation", "A video conversation with a Kérastase stylist.", "/consultation", "Book now", "/art/consult.svg"],
+            ["K-Scan in salon", "A hair and scalp diagnosis, then a ritual at a partner salon.", "/salon", "Find a salon near me", "/photos/k-scan.jpg"],
+            ["Hair diagnosis", "Questions for a personal starting point.", "/hair-quiz", "Start now", "/photos/k-quiz.jpg"],
+            ["Free stylist consultation", "A video conversation with a Kérastase stylist.", "/consultation", "Book now", "/photos/k-chrono.jpg"],
           ].map(([title, copy, href, cta, art]) => (
             <li key={title}>
               <img src={art} alt="" className="mb-4 aspect-[4/3] w-full object-cover" />
@@ -299,7 +310,7 @@ export function KerastaseHome({ products }: { products: readonly ProductCardData
 
       <section className="bg-black text-white" aria-labelledby="ritual-heading">
         <div className={`${section} grid items-center gap-8 md:grid-cols-2`}>
-          <img src="/art/ritual.svg" alt="" className="hidden min-h-64 w-full object-cover md:block" />
+          <img src="/photos/k-chrono.jpg" alt="" className="hidden min-h-64 w-full object-cover md:block" />
           <div>
             <h2 id="ritual-heading" className="text-3xl font-light">
               The Genesis ritual
@@ -383,7 +394,7 @@ export function LrpHome({ products }: { products: readonly ProductCardData[] }) 
       href: "/skin-analysis",
       secondary: { label: "Talk to a dermatologist", href: "/consultation" },
       bg: "linear-gradient(180deg,#EEF4FB,#fff)",
-      art: "/art/lCica.svg",
+      art: "/photos/l-sensitive.jpg",
     },
     {
       title: "Anthelios UVMune 400",
@@ -392,7 +403,7 @@ export function LrpHome({ products }: { products: readonly ProductCardData[] }) 
       href: "/search?q=Anthelios",
       secondary: { label: "Talk to a dermatologist", href: "/consultation" },
       bg: "linear-gradient(180deg,#FFF3E2,#fff)",
-      art: "/art/lSun.svg",
+      art: "/photos/l-icon-anthelios.png",
     },
     {
       title: "Effaclar for acne-prone skin",
@@ -401,7 +412,7 @@ export function LrpHome({ products }: { products: readonly ProductCardData[] }) 
       href: "/search?q=Effaclar",
       secondary: { label: "Talk to a dermatologist", href: "/consultation" },
       bg: "linear-gradient(180deg,#E8F3FC,#fff)",
-      art: "/art/lGel.svg",
+      art: "/photos/l-icon-effaclar.png",
     },
   ];
 
@@ -417,17 +428,20 @@ export function LrpHome({ products }: { products: readonly ProductCardData[] }) 
         <h2 id="icons-heading" className="text-3xl font-bold">Shop the icons</h2>
         <IconRow
           tiles={[
-            { title: "Anthelios", copy: "Sun protection", href: "/search?q=Anthelios", art: "/art/iSun.svg" },
-            { title: "Mela B3", copy: "Dark spots", href: "/search?q=Mela", art: "/art/iMela.svg" },
-            { title: "Cicaplast", copy: "Repair and soothe", href: "/search?q=Cicaplast", art: "/art/iBalm.svg" },
-            { title: "Effaclar", copy: "Acne-prone skin", href: "/search?q=Effaclar", art: "/art/iGel.svg" },
+            { title: "Anthelios", copy: "Sun protection", href: "/search?q=Anthelios", art: "/photos/l-icon-anthelios.png" },
+            { title: "Mela B3", copy: "Dark spots", href: "/search?q=Mela", art: "/photos/l-icon-mela.png" },
+            { title: "Cicaplast", copy: "Repair and soothe", href: "/search?q=Cicaplast", art: "/photos/l-icon-cica.png" },
+            { title: "Effaclar", copy: "Acne-prone skin", href: "/search?q=Effaclar", art: "/photos/l-icon-effaclar.png" },
           ]}
         />
       </section>
 
       <section
         className="bg-primary bg-cover bg-right text-white"
-        style={{ backgroundImage: "url(/art/lDiagBanner.svg)" }}
+        style={{
+          backgroundImage:
+            "linear-gradient(90deg, rgba(15,76,156,.9) 0%, rgba(15,76,156,.62) 55%, rgba(15,76,156,.35) 100%), url(/photos/l-sensitive.jpg)",
+        }}
         aria-labelledby="skin-heading"
       >
         <div className={section}>
@@ -506,7 +520,7 @@ export function HouseHome({ products }: { products: readonly ProductCardData[] }
     <>
       <section className="bg-surface-secondary">
         <div className={`${section} grid items-center gap-10 md:grid-cols-2`}>
-          <img src="/art/houseHero.svg" alt="" className="hidden min-h-72 w-full object-cover md:block" />
+          <img src="/photos/l-sensitive.jpg" alt="" className="hidden min-h-72 w-full object-cover md:block" />
           <div>
             <h1 className="max-w-xl text-4xl leading-tight font-bold md:text-6xl">
               Expert beauty, direct from L’Oréal’s houses.
@@ -531,21 +545,21 @@ export function HouseHome({ products }: { products: readonly ProductCardData[] }
         <p className="text-on-surface-secondary mt-2">Each with its own identity and site, all part of L’Oréal.</p>
         <div className="mt-8 grid gap-5 md:grid-cols-3">
           <a href="/go/kerastase" className="flex flex-col gap-2 no-underline">
-            <img src="/art/kCard.svg" alt="" className="aspect-[4/5] w-full object-cover" />
+            <img src="/photos/k-gloss-model.jpg" alt="" className="aspect-[4/5] w-full object-cover" />
             <span className="text-on-surface-secondary text-xs tracking-[0.14em] uppercase">Professional Products Division</span>
             <strong className="font-wordmark text-2xl font-normal">KÉRASTASE</strong>
             <span className="text-on-surface-secondary">Luxury professional haircare since 1964.</span>
             <span className="text-sm underline underline-offset-4">Discover</span>
           </a>
           <a href="/go/laroche-posay" className="flex flex-col gap-2 no-underline">
-            <img src="/art/lCard.svg" alt="" className="aspect-[4/5] w-full object-cover" />
+            <img src="/photos/l-makeup.jpg" alt="" className="aspect-[4/5] w-full object-cover" />
             <span className="text-on-surface-secondary text-xs tracking-[0.14em] uppercase">Dermatological Beauty Division</span>
             <strong className="text-xl font-extrabold tracking-[0.05em] text-[#0F4C9C]">LA ROCHE-POSAY</strong>
             <span className="text-on-surface-secondary">Life-changing skincare, developed with dermatologists.</span>
             <span className="text-sm underline underline-offset-4">Discover</span>
           </a>
           <div className="flex flex-col gap-2">
-            <img src="/art/membership.svg" alt="" className="aspect-[4/5] w-full object-cover" />
+            <img src="/photos/l-footer.webp" alt="" className="aspect-[4/5] w-full object-cover" />
             <span className="text-on-surface-secondary text-xs tracking-[0.14em] uppercase">L’Oréal’s four divisions</span>
             <strong className="text-xl">Coming next</strong>
             <span className="text-on-surface-secondary">New houses join on their own domain, with the same bag, checkout and membership.</span>
@@ -558,9 +572,9 @@ export function HouseHome({ products }: { products: readonly ProductCardData[] }
         <p className="text-on-surface-secondary mt-2">A few questions, then a routine. These pages do not use your camera.</p>
         <div className="mt-8 grid gap-5 md:grid-cols-3">
           {[
-            ["/hair-quiz", "Kérastase", "Hair diagnosis", "Questions for a starting ritual.", "/art/hairDiag.svg"],
-            ["/skin-analysis", "La Roche-Posay", "Skin analysis", "A short look at hydration, shine and tone.", "/art/skinDiag.svg"],
-            ["/consultation", "Both houses", "Talk to an expert", "A video conversation, described here. Booking does not send a request.", "/art/consult.svg"],
+            ["/hair-quiz", "Kérastase", "Hair diagnosis", "Questions for a starting ritual.", "/photos/k-quiz.jpg"],
+            ["/skin-analysis", "La Roche-Posay", "Skin analysis", "A short look at hydration, shine and tone.", "/photos/l-allergy.jpg"],
+            ["/consultation", "Both houses", "Talk to an expert", "A video conversation, described here. Booking does not send a request.", "/photos/k-scan.jpg"],
           ].map(([href, house, title, copy, art]) => (
             <Link key={title} to={href} className="flex flex-col gap-2 no-underline">
               <img src={art} alt="" className="aspect-[4/3] w-full object-cover" />

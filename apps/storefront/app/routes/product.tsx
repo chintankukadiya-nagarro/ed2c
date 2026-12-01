@@ -649,7 +649,7 @@ function AddToCart({
 
   return (
     <>
-      <form {...formProps({ afterSubmit: openCartDrawer })}>
+      <form {...formProps({ afterSubmit: openCartDrawer })} className="mt-4">
         <div className="sr-only">
           <QuantitySelector quantity={quantity} setQuantity={setQuantity} />
         </div>
@@ -671,7 +671,7 @@ function AddToCart({
             variants={[{ id: selectedVariant.id, quantity }]}
             disabled={!addable || pending}
             width="100%"
-            borderRadius="8px"
+            borderRadius="var(--radius-button)"
           />
         </div>
       ) : null}
@@ -696,6 +696,19 @@ function AddToCart({
       ) : null}
     </>
   );
+}
+
+const DEMO_NOTE = /Demo catalogue entry\.[\s\S]*$/i;
+
+/** The import note is for the catalogue, not the shopper. */
+function shopperDescription(description: string | null | undefined): string {
+  if (!description) return "";
+  return description.replace(DEMO_NOTE, "").trim();
+}
+
+function shopperDescriptionHtml(html: string | null | undefined): string {
+  if (!html) return "";
+  return html.replace(/<p[^>]*>\s*Demo catalogue entry\.[\s\S]*?<\/p>/gi, "").trim();
 }
 
 function ProductInfo({
@@ -723,11 +736,7 @@ function ProductInfo({
 
       <span className="sr-only" aria-live="polite" id="inventory-status" />
 
-      {product.description ? (
-        <div className="type-body-sm text-on-surface-secondary leading-relaxed">
-          {product.description}
-        </div>
-      ) : null}
+      <ProductSummary product={product} />
 
       <div data-product-form>
         <span className="sr-only" aria-live="polite" data-add-to-cart-status />
@@ -752,11 +761,11 @@ function ProductInfo({
             <img src="/icons/icon-chevron-down.svg" alt="" className="size-4" />
           </span>
         </summary>
-        <div className="richtext text-on-surface-secondary px-1 pb-4 text-sm">
-          {product.descriptionHtml ? (
-            <div dangerouslySetInnerHTML={{ __html: product.descriptionHtml }} />
+        <div className="richtext text-on-surface-secondary px-1 pb-4 text-sm [&_p+p]:mt-3">
+          {shopperDescriptionHtml(product.descriptionHtml) ? (
+            <div dangerouslySetInnerHTML={{ __html: shopperDescriptionHtml(product.descriptionHtml) }} />
           ) : (
-            <p>{product.description}</p>
+            <p>{shopperDescription(product.description)}</p>
           )}
         </div>
       </details>
@@ -767,11 +776,22 @@ function ProductInfo({
   );
 }
 
+function ProductSummary({ product }: { product: ProductData }) {
+  const html = shopperDescriptionHtml(product.descriptionHtml);
+  const text = shopperDescription(product.description);
+  if (!html && !text) return null;
+  return (
+    <div className="type-body-sm text-on-surface-secondary max-w-prose leading-relaxed [&_p+p]:mt-3">
+      {html ? <div dangerouslySetInnerHTML={{ __html: html }} /> : <p>{text}</p>}
+    </div>
+  );
+}
+
 function PurchaseNotes() {
   return (
     <div className="grid gap-3 text-sm">
       <form
-        className="flex gap-2"
+        className="flex items-center gap-2"
         onSubmit={(event) => {
           event.preventDefault();
         }}
@@ -779,7 +799,7 @@ function PurchaseNotes() {
         <label className="sr-only" htmlFor="pincode">
           Pincode
         </label>
-        <input id="pincode" inputMode="numeric" placeholder="Pincode" className="min-h-11" />
+        <input id="pincode" inputMode="numeric" placeholder="Pincode" className="min-h-11 min-w-0 flex-1" />
         <button type="submit" className="rounded-button border-border h-11 border px-4">
           Check
         </button>
