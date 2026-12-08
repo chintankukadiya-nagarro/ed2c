@@ -6,6 +6,7 @@ import {
 import { CollectionProvider } from "@shopify/hydrogen/react";
 import { useEffect } from "react";
 import { Link, useLocation, useNavigate, useNavigation, useSearchParams } from "react-router";
+import { PincodeBar } from "~/components/availability";
 
 import {
   ActiveFilterChips,
@@ -217,6 +218,7 @@ function SearchResults({ loaderData }: { loaderData: PerformedSearchData }) {
 
   return (
     <>
+    <PincodeBar />
       <div className="lg:grid lg:grid-cols-[15rem_1fr] lg:gap-10">
         <aside className="hidden lg:block" aria-label="Filters">
           <div className="sticky top-8">

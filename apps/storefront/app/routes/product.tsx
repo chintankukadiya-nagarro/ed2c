@@ -9,6 +9,7 @@ import {
 import { ShopPayButton } from "@shopify/hydrogen/react";
 import { useEffect, useMemo, useState, type MouseEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
+import { ServiceabilityCheck } from "~/components/availability";
 
 import { ProductCard, PRODUCT_CARD_FRAGMENT } from "~/components/ProductCard";
 import { brandForVendor, brandOrigins, sellsVendor } from "@ed2c/brands";
@@ -23,6 +24,7 @@ import { storefrontClientContext } from "~/lib/storefront";
 import { formatPageTitle } from "~/lib/storefront-shop";
 
 import type { Route } from "./+types/product";
+import { ProductFit } from "~/components/ProductFit";
 
 const PRODUCT_VARIANT_FRAGMENT = gql(`
   fragment ProductVariantFields on ProductVariant {
@@ -750,7 +752,7 @@ function ProductInfo({
         />
       </div>
 
-      <PurchaseNotes productTitle={product.title} />
+      <PurchaseNotes productTitle={product.title} availableForSale={selectedVariant?.availableForSale ?? true} />
       <h2 className="sr-only">Product details</h2>
       <details className="group border-border border-t" name="product-details" open>
         <summary className="marker-hidden text-on-surface hover:text-on-surface-secondary flex cursor-pointer items-center justify-between px-1 py-4 text-sm font-medium">
@@ -788,32 +790,27 @@ function ProductSummary({ product }: { product: ProductData }) {
   );
 }
 
-function PurchaseNotes({ productTitle }: { productTitle: string }) {
+function PurchaseNotes({
+  productTitle,
+  availableForSale,
+}: {
+  productTitle: string;
+  availableForSale: boolean;
+}) {
   const { openAdvisor } = useAdvisor();
   return (
     <div className="grid gap-3 text-sm">
-      <form
-        className="flex items-center gap-2"
-        onSubmit={(event) => {
-          event.preventDefault();
-        }}
-      >
-        <label className="sr-only" htmlFor="pincode">
-          Pincode
-        </label>
-        <input id="pincode" inputMode="numeric" placeholder="Pincode" className="min-h-11 min-w-0 flex-1" />
-        <button type="submit" className="rounded-button border-border h-11 border px-4">
-          Check
-        </button>
-      </form>
-      <p className="text-on-surface-secondary text-xs">Delivery times are not looked up on this site.</p>
-      <button
+      <ServiceabilityCheck availableForSale={availableForSale} />
+      <a href="#product-fit" className="text-on-surface text-left underline underline-offset-4">
+        Check if this is right for you
+      </a>
+      {/* <button
         type="button"
         className="text-on-surface text-left underline underline-offset-4"
         onClick={() => openAdvisor(`Is ${productTitle} right for me?`)}
       >
         Check if this is right for you
-      </button>
+      </button> */}
       <label className="flex items-center gap-2">
         <input type="checkbox" />
         Gift wrap
@@ -846,6 +843,7 @@ function ProductPageContent({ product }: { product: ProductData }) {
         <ProductGallery product={product} selectedVariant={selectedVariant} />
         <ProductInfo product={product} selectedVariant={selectedVariant} />
       </div>
+      <ProductFit title={product.title} handle={product.handle} vendor={product.vendor} />
       <SampleReviews vendor={product.vendor} />
     </section>
   );
