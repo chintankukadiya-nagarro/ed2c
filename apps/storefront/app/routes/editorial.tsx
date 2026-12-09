@@ -1,7 +1,6 @@
 import { Link, useLocation } from "react-router";
 
-import { useAdvisor } from "~/components/Advisor";
-import { brandNameFromMatches } from "~/lib/brand";
+import { useBrand, brandNameFromMatches } from "~/lib/brand";
 import { formatPageTitle } from "~/lib/storefront-shop";
 
 import type { Route } from "./+types/editorial";
@@ -22,20 +21,6 @@ const PAGES: Record<string, Page> = {
     action: "Start is not available",
     art: "/photos/k-quiz.jpg",
   },
-  "/salon": {
-    title: "Find a salon",
-    lede: "Kérastase partner salons.",
-    body: "Salon search is not connected. Use this page to see where a locator would sit.",
-    action: "Search is not available",
-    art: "/photos/k-scan.jpg",
-  },
-  "/consultation": {
-    title: "Consultation",
-    lede: "Talk with a brand expert.",
-    body: "Booking does not send a request, open a video call, or message WhatsApp.",
-    action: "Booking is not available",
-    art: "/photos/k-chrono.jpg",
-  },
   "/skin-analysis": {
     title: "Skin analysis",
     lede: "A two-minute look at your skin concerns.",
@@ -49,13 +34,6 @@ const PAGES: Record<string, Page> = {
     body: "Formulas are developed with dermatologists and studied across phototypes. This page does not publish study data for a product.",
     action: "Read the ranges",
     art: "/photos/l-science.jpg",
-  },
-  "/membership": {
-    title: "Membership",
-    lede: "One account across the brand sites.",
-    body: "Points, tiers, and rewards are not recorded here. Sign in still uses your Shopify customer account.",
-    action: "Go to account",
-    art: "/photos/l-footer.webp",
   },
   "/diagnostics": {
     title: "Beauty diagnostics",
@@ -74,9 +52,9 @@ export function meta({ matches, location }: Route.MetaArgs) {
 
 export default function Editorial() {
   const { pathname } = useLocation();
-  const { openAdvisor } = useAdvisor();
+  const brand = useBrand();
   const page = PAGES[pathname];
-  if (!page) return null;
+  if (!page) throw new Response("Not found", { status: 404 });
 
   return (
     <main id="main-content" tabIndex={-1} className="max-w-page px-margin mx-auto w-full flex-1 py-16">
@@ -88,16 +66,6 @@ export default function Editorial() {
         <button type="button" className="rounded-button border-border h-11 border px-5 text-sm" disabled>
           {page.action}
         </button>
-        {pathname === "/consultation" ? (
-          <button type="button" className="rounded-button button-primary h-11 px-5 text-sm" onClick={() => openAdvisor()}>
-            See an example
-          </button>
-        ) : null}
-        {pathname === "/membership" ? (
-          <Link to="/account" className="rounded-button button-primary inline-flex h-11 items-center px-5 text-sm no-underline">
-            Account
-          </Link>
-        ) : null}
         {pathname === "/science" ? (
           <Link
             to="/collections/la-roche-posay"
@@ -108,12 +76,16 @@ export default function Editorial() {
         ) : null}
         {pathname === "/diagnostics" ? (
           <>
-            <Link to="/hair-quiz" className="rounded-button button-primary inline-flex h-11 items-center px-5 text-sm no-underline">
-              Hair quiz
-            </Link>
-            <Link to="/skin-analysis" className="rounded-button border-border inline-flex h-11 items-center border px-5 text-sm no-underline">
-              Skin analysis
-            </Link>
+            {brand.key !== "laroche-posay" ? (
+              <Link to="/hair-quiz" className="rounded-button button-primary inline-flex h-11 items-center px-5 text-sm no-underline">
+                Hair quiz
+              </Link>
+            ) : null}
+            {brand.key !== "kerastase" ? (
+              <Link to="/skin-analysis" className="rounded-button border-border inline-flex h-11 items-center border px-5 text-sm no-underline">
+                Skin analysis
+              </Link>
+            ) : null}
           </>
         ) : null}
       </div>
