@@ -6,7 +6,7 @@ import {
 import { CollectionProvider } from "@shopify/hydrogen/react";
 import { useEffect } from "react";
 import { Link, useLocation, useNavigate, useNavigation, useSearchParams } from "react-router";
-import { PincodeBar } from "~/components/availability";
+import { PincodeBar } from "~/components/Availability";
 
 import {
   ActiveFilterChips,

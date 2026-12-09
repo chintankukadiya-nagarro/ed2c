@@ -9,7 +9,7 @@ import {
 import { ShopPayButton } from "@shopify/hydrogen/react";
 import { useEffect, useMemo, useState, type MouseEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
-import { ServiceabilityCheck } from "~/components/availability";
+import { ServiceabilityCheck } from "~/components/Availability";
 
 import { ProductCard, PRODUCT_CARD_FRAGMENT } from "~/components/ProductCard";
 import { brandForVendor, brandOrigins, sellsVendor } from "@ed2c/brands";
