@@ -6,7 +6,6 @@ import {
   gql,
   type SelectedOption,
 } from "@shopify/hydrogen";
-import { ShopPayButton } from "@shopify/hydrogen/react";
 import { useEffect, useMemo, useState, type MouseEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router";
 import { ServiceabilityCheck } from "~/components/Availability";
@@ -668,16 +667,6 @@ function AddToCart({
           </button>
         </div>
       </form>
-      {selectedVariant ? (
-        <div className="mt-3 hidden md:block">
-          <ShopPayButton
-            variants={[{ id: selectedVariant.id, quantity }]}
-            disabled={!addable || pending}
-            width="100%"
-            borderRadius="var(--radius-button)"
-          />
-        </div>
-      ) : null}
       {[...errors.userErrors, ...errors.warnings, ...errors.networkErrors].length ? (
         <div className="mt-3 grid gap-1 text-sm" role="alert">
           {errors.userErrors.map((error) => (
